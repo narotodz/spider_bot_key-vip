@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام أكواد SPIDER</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary:#007bff; --success:#28a745; --danger:#dc3545;
+  --light-bg:#fdfdfd; --dark-bg:#0b0b0b;
+  --light-text:#0e2433; --dark-text:#f1f1f1;
+}
+body { font-family: Arial,sans-serif; margin:0; background: var(--light-bg); color: var(--light-text); transition:0.3s; }
+body.dark-mode { background: var(--dark-bg); color: var(--dark-text); }
+header { background:white; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4e9f1; }
+body.dark-mode header { background:#111; border-bottom:1px solid #333; }
+header h2 { margin:0; color: var(--primary); }
+.toggle-btn { cursor:pointer; font-size:18px; }
+.container { max-width: 700px; margin: 40px auto; background: #fff; padding:40px; border-radius:22px; box-shadow:0 10px 35px rgba(0,0,0,0.07); }
+body.dark-mode .container { background:#111; box-shadow:0 10px 35px rgba(0,0,0,0.3); }
+.title { text-align:center; font-size:30px; color: var(--primary); font-weight:bold; margin-bottom:5px; }
+.sub { text-align:center; margin-bottom:35px; color: #637085; }
+.step-card { background:#f8fbff; padding:20px; border-radius:16px; margin-bottom:20px; display:flex; align-items:center; }
+body.dark-mode .step-card { background:#1a1a1a; }
+.step-icon { background: var(--primary); width:50px; height:50px; border-radius:50%; display:flex; justify-content:center; align-items:center; margin-left:15px; color:white; }
+.btn { display:block; width:100%; padding:15px; text-align:center; background: var(--primary); color:white; font-weight:bold; font-size:18px; border-radius:14px; cursor:pointer; margin-top:10px; text-decoration:none; }
+.btn:hover { background:#005fcc; }
+footer { text-align:center; padding:18px; background:#fff; border-top:1px solid #e5e5e5; margin-top:40px; font-size:15px; color:#777; }
+body.dark-mode footer { background:#111; border-top:1px solid #333; color:#aaa; }
+.modal-bg { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.45); justify-content:center; align-items:center; z-index:999; }
+.modal { background:#fff; width:90%; max-width:400px; padding:25px; border-radius:18px; text-align:center; }
+body.dark-mode .modal { background:#1a1a1a; color:white; }
+.close { margin-top:10px; font-size:14px; cursor:pointer; color:#666; }
+.code-box { background:#eef4ff; padding:15px; margin:12px auto; width:80%; border-radius:12px; font-size:22px; font-weight:bold; }
+.copy-btn { background: var(--primary); color:white; padding:10px 14px; border-radius:10px; cursor:pointer; font-size:15px; margin-top:8px; }
+.copy-btn:hover { background:#004c9e; }
+.progress-bar { width:100%; height:20px; border-radius:10px; background:#ddd; margin-top:10px; overflow:hidden; }
+.progress { height:100%; width:0%; background:green; transition:0.2s; }
+.table { width:100%; border-collapse:collapse; margin-top:15px; }
+.table th, .table td { padding:8px; border:1px solid #ccc; text-align:center; }
+body.dark-mode .table th, body.dark-mode .table td { border:1px solid #333; }
+.code-item { padding:10px; background:#eef4ff; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+body.dark-mode .code-item { background:#222; }
+.admin-container { max-width:900px; margin:40px auto; background:#fff; padding:40px; border-radius:22px; box-shadow:0 10px 35px rgba(0,0,0,0.07); }
+body.dark-mode .admin-container { background:#111; box-shadow:0 10px 35px rgba(0,0,0,0.3); }
+.auth-box { max-width:400px; margin:20px auto; background:#fff; padding:30px; border-radius:20px; text-align:center; }
+body.dark-mode .auth-box { background:#111; color:white; }
+.auth-box input { width:80%; padding:10px; margin:10px 0; border-radius:10px; border:1px solid #ccc; }
+.auth-box button { padding:10px 20px; border:none; border-radius:10px; background:var(--primary); color:white; cursor:pointer; }
+.auth-box button:hover { background:#005fcc; }
+.auth-switch { margin-top:15px; color:#007bff; cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+<h2>بوابة التفعيل SPIDER KEY VIP</h2>
+<div class="toggle-btn" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></div>
+</header>
+
+<div id="authContainer">
+  <!-- تسجيل مستخدم جديد -->
+  <div class="auth-box" id="registerBox">
+    <h2>تسجيل جديد</h2>
+    <input type="text" id="regUsername" placeholder="اسم المستخدم">
+    <input type="number" id="regAge" placeholder="العمر">
+    <input type="password" id="regPass" placeholder="كلمة المرور">
+    <button onclick="registerUser()">تسجيل</button>
+    <div class="auth-switch" onclick="switchAuth('login')">لديك حساب؟ تسجيل الدخول</div>
+    <p id="regError" style="color:red;display:none;"></p>
+  </div>
+
+  <!-- تسجيل دخول -->
+  <div class="auth-box" id="loginBox" style="display:none;">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="loginUsername" placeholder="اسم المستخدم">
+    <input type="password" id="loginPass" placeholder="كلمة المرور">
+    <button onclick="loginUser()">دخول</button>
+    <div class="auth-switch" onclick="switchAuth('register')">إنشاء حساب جديد</div>
+    <p id="loginError" style="color:red;display:none;"></p>
+  </div>
+</div>
+
+<!-- الصفحة الرئيسية بعد تسجيل الدخول -->
+<div class="container" id="mainContainer" style="display:none;">
+<div class="title">الحصول على كود الدخول</div>
+<div class="sub">اتبع الخطوات للحصول على كودك</div>
+<div class="step-card"><div class="step-icon"><i class="fas fa-download"></i></div>تحميل التطبيق</div>
+<div class="step-card"><div class="step-icon"><i class="fas fa-user"></i></div>التسجيل داخل التطبيق</div>
+<div class="step-card"><div class="step-icon"><i class="fas fa-wallet"></i></div>شحن الحساب بـ 4000 دج</div>
+<a class="btn" onclick="openCodeModal()">طلب كود التفعيل</a>
+<div id="codesBox" style="margin-top:20px;"></div>
+<div style="margin-top:20px; font-size:14px; color:#555;">اذهب وحمّل التطبيق من عند المطور لكي لا يكون فيه مشاكل</div>
+<div style="margin-top:10px; text-align:center;">
+  <button class="btn" onclick="logoutUser()">تسجيل خروج</button>
+</div>
+<a href="#" onclick="showAdminLogin()" style="display:block; text-align:center; margin-top:15px; color:#007bff; text-decoration:underline;">لوحة الأدمن</a>
+</div>
+
+<!-- مودال الأكواد -->
+<div class="modal-bg" id="codeModal">
+<div class="modal">
+<h3>كود التفعيل الخاص بك</h3>
+<div class="code-box" id="generatedCode">------</div>
+<div class="progress-bar"><div class="progress" id="codeProgress"></div></div>
+<div class="copy-btn" onclick="copyCode()">نسخ الكود</div>
+<div class="close" onclick="closeCodeModal()">إغلاق</div>
+</div>
+</div>
+
+<!-- تسجيل دخول الأدمن -->
+<div class="auth-box" id="adminLoginPage" style="display:none;">
+<h2>تسجيل دخول الأدمن</h2>
+<input type="text" id="adminUser" placeholder="اسم المستخدم">
+<input type="password" id="adminPass" placeholder="كلمة المرور">
+<button onclick="adminLogin()">دخول</button>
+<p id="adminError" style="color:red;display:none;">اسم المستخدم أو كلمة المرور غير صحيحة</p>
+</div>
+
+<!-- لوحة الأدمن -->
+<div class="admin-container" id="adminDashboard" style="display:none;">
+<h2>لوحة تحكم الأدمن</h2>
+<button class="btn" onclick="adminLogout()" style="margin-bottom:20px;">تسجيل خروج</button>
+<h3>إضافة كود جديد</h3>
+<input id="newCodeInput" placeholder="ادخل الكود الجديد" style="padding:10px;width:60%;"><button class="btn" onclick="addAdminCode()">إضافة</button>
+<h3 style="margin-top:30px;">قائمة الأكواد</h3>
+<table class="table">
+<thead><tr><th>الكود</th><th>الحالة</th><th>حذف</th></tr></thead>
+<tbody id="codesTable"></tbody>
+</table>
+<h3 style="margin-top:30px;">المستخدمين</h3>
+<table class="table">
+<thead><tr><th>ID</th><th>الاسم</th><th>العمر</th></tr></thead>
+<tbody id="usersTable"></tbody>
+</table>
+</div>
+
+<footer>© 2025 — جميع الحقوق محفوظة | <i class="fas fa-envelope"></i> تواصل مع المطور</footer>
+
+<script>
+// Dark Mode
+function toggleDarkMode(){ document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode', document.body.classList.contains('dark-mode')); }
+if(localStorage.getItem('darkMode')==='true') document.body.classList.add('dark-mode');
+
+// بيانات المستخدمين
+let users = JSON.parse(localStorage.getItem('users_list'))||[];
+let activationCodes = JSON.parse(localStorage.getItem('activation_codes'))||[];
+let currentUser = null;
+let userIdCounter = parseInt(localStorage.getItem('userIdCounter'))||1;
+
+// تسجيل جديد
+function registerUser(){
+  const username = document.getElementById('regUsername').value.trim();
+  const age = document.getElementById('regAge').value.trim();
+  const pass = document.getElementById('regPass').value.trim();
+  if(!username || !age || !pass){ document.getElementById('regError').innerText='املأ جميع الحقول'; document.getElementById('regError').style.display='block'; return; }
+  if(users.some(u=>u.username===username)){ document.getElementById('regError').innerText='اسم المستخدم مستخدم بالفعل'; document.getElementById('regError').style.display='block'; return; }
+  const user = { id:userIdCounter++, username, age, password:pass };
+  users.push(user);
+  localStorage.setItem('users_list',JSON.stringify(users));
+  localStorage.setItem('userIdCounter',userIdCounter);
+  currentUser = user;
+  showMainPage();
+}
+
+// تسجيل دخول
+function loginUser(){
+  const username = document.getElementById('loginUsername').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  const user = users.find(u=>u.username===username && u.password===pass);
+  if(user){ currentUser = user; showMainPage(); }
+  else { document.getElementById('loginError').innerText='اسم المستخدم أو كلمة المرور خاطئ'; document.getElementById('loginError').style.display='block'; }
+}
+
+// تبديل بين تسجيل ودخول
+function switchAuth(mode){
+  if(mode==='login'){ document.getElementById('registerBox').style.display='none'; document.getElementById('loginBox').style.display='block'; }
+  else{ document.getElementById('registerBox').style.display='block'; document.getElementById('loginBox').style.display='none'; }
+}
+
+// عرض الصفحة الرئيسية بعد تسجيل الدخول
+function showMainPage(){
+  document.getElementById('authContainer').style.display='none';
+  document.getElementById('mainContainer').style.display='block';
+  renderUserCodes();
+}
+
+// تسجيل خروج المستخدم
+function logoutUser(){
+  currentUser=null;
+  document.getElementById('mainContainer').style.display='none';
+  document.getElementById('authContainer').style.display='block';
+}
+
+// بيانات الأدمن
+const adminCredentials = { username:'torino', password:'Admin@Key' };
+function showAdminLogin(){ document.getElementById('authContainer').style.display='none'; document.getElementById('adminLoginPage').style.display='block'; }
+function adminLogin(){
+  const user=document.getElementById('adminUser').value.trim();
+  const pass=document.getElementById('adminPass').value.trim();
+  if(user===adminCredentials.username && pass===adminCredentials.password){
+    localStorage.setItem('admin_logged','true');
+    document.getElementById('adminLoginPage').style.display='none';
+    document.getElementById('adminDashboard').style.display='block';
+    renderCodes(); renderUsers();
+  } else document.getElementById('adminError').style.display='block';
+}
+function adminLogout(){ localStorage.removeItem('admin_logged'); document.getElementById('adminDashboard').style.display='none'; document.getElementById('authContainer').style.display='block'; }
+
+// إدارة الأكواد
+function addAdminCode(){ const val=document.getElementById('newCodeInput').value.trim(); if(!val) return alert('اكتب الكود'); activationCodes.push({code:val,used:false}); localStorage.setItem('activation_codes',JSON.stringify(activationCodes)); document.getElementById('newCodeInput').value=''; renderCodes(); renderUserCodes(); }
+function deleteCode(index){ if(confirm('هل أنت متأكد من حذف هذا الكود؟')){ activationCodes.splice(index,1); localStorage.setItem('activation_codes',JSON.stringify(activationCodes)); renderCodes(); renderUserCodes(); }}
+function renderCodes(){ const tbody=document.getElementById('codesTable'); tbody.innerHTML=''; activationCodes.forEach((c,i)=>{ tbody.innerHTML+=`<tr><td>${c.code}</td><td>${c.used?'مستخدم':'متاح'}</td><td><button onclick="deleteCode(${i})">حذف</button></td></tr>`; }); }
+function renderUsers(){ const tbody=document.getElementById('usersTable'); tbody.innerHTML=''; users.forEach(u=>{ tbody.innerHTML+=`<tr><td>${u.id}</td><td>${u.username}</td><td>${u.age}</td></tr>`; }); }
+
+// عرض الأكواد للمستخدم
+function renderUserCodes(){ const codesBox=document.getElementById('codesBox'); codesBox.innerHTML=''; activationCodes.filter(c=>!c.used).forEach(c=>{ const div=document.createElement('div'); div.className='code-item'; div.innerHTML=`${c.code} <button onclick="copyCodeUser('${c.code}')">نسخ</button>`; codesBox.appendChild(div); }); if(codesBox.innerHTML==='') codesBox.innerHTML='<p>لا توجد أكواد متاحة حالياً</p>'; }
+function copyCodeUser(code){ navigator.clipboard.writeText(code); alert('✔ تم نسخ الكود'); }
+
+// مودال الأكواد
+let codeTimer;
+function openCodeModal(){ document.getElementById('codeModal').style.display='flex'; loadNextCode(); }
+function closeCodeModal(){ document.getElementById('codeModal').style.display='none'; clearInterval(codeTimer); }
+function copyCode(){ let code=document.getElementById('generatedCode').innerText; navigator.clipboard.writeText(code); alert('✔ تم نسخ الكود'); }
+function loadNextCode(){ let code=activationCodes.find(c=>!c.used); if(!code){ document.getElementById('generatedCode').innerText='لا توجد أكواد متاحة'; return; } document.getElementById('generatedCode').innerText=code.code; let progress=document.getElementById('codeProgress'); let time=60; progress.style.width='100%'; codeTimer=setInterval(()=>{ time--; progress.style.width=(time/60*100)+'%'; progress.style.background=(time>30?'green':(time>10?'yellow':'red')); if(time<=0){ clearInterval(codeTimer); code.used=true; localStorage.setItem('activation_codes',JSON.stringify(activationCodes)); renderUserCodes(); loadNextCode(); } },1000); }
+
+// تحميل الأكواد عند فتح الصفحة
+renderUserCodes();
+</script>
+</body>
+</html>
